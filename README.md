@@ -31,9 +31,11 @@ java Main
 Workouts are kept in memory only, so they are lost when the program closes.
 
 ## Future improvements
-
-- Save workouts to a file so they aren't lost when the program stops
 - Delete or edit workouts
 - Weekly totals and personal bests
 - (Maybe) Calisthenics exercise tracking
 - (Maybe) Other activities
+
+## New Additions:
+
+- Save workouts to a file so they aren't lost when the program stops
