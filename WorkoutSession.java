@@ -46,25 +46,36 @@ public class WorkoutSession{
         return minSec;
     }
 
-    public void validator(){
-        if (totalSeconds < 0 ){
+    public static void checkSeconds(double Seconds){
+        if (Seconds < 0 ){
             throw new IllegalArgumentException("Duration cannot be under 0!");
-        }
-        if (totalSeconds == 0){
+        } if (Seconds == 0){
             throw new IllegalArgumentException("Please workout longer!");
         }
-        if (distance < 0){
+    }
+
+    public static void checkDistance(int meters){
+        if (meters < 0) {
             throw new IllegalArgumentException("Distance cannot be negative!");
-        }
-        if (distance == 0){
+        } if (meters == 0){
             throw new IllegalArgumentException("Please walk/run more distance...");
         }
+    }
+
+    public static void checkDate(String date){
         try {
             LocalDate.parse(date);
         } catch (DateTimeParseException e) {
             throw new IllegalArgumentException("Invalid date! Use YYYY-MM-DD, e.g. 2026-11-21.");
         }
     }
+    
+    public void validator(){
+        checkSeconds(totalSeconds);
+        checkDistance(distance);
+        checkDate(date);
+    }
+
     
     public String toString(){
         return "Workout Summary:\n" + "Date: " + date + "\n" + "Duration: " + getMinSec() + "\n" + "Distance: " + getMtoKm() + "km" + "\n" + "Pace: " + getPace() + "km / min";
